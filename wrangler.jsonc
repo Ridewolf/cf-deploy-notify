@@ -1,0 +1,34 @@
+{
+  "name": "cf-deploy-notify",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-07-27",
+  "workers_dev": true,
+
+  // Create the namespace once: `wrangler kv namespace create STATE`
+  // and paste the id it prints here.
+  "kv_namespaces": [{ "binding": "STATE", "id": "<your-kv-namespace-id>" }],
+
+  "triggers": {
+    "crons": ["*/10 * * * *"]
+  },
+
+  "vars": {
+    // The account whose Pages projects and Workers scripts are watched.
+    "CF_ACCOUNT_ID": "<your-account-id>",
+    // Telegram chat/channel that receives the notifications.
+    "CHAT_ID": "<your-chat-id>",
+    // Comma-separated project/script names to skip (this worker's own name
+    // is a good candidate). EXCLUDED_PROJECTS_EXTRA adds to it at deploy time.
+    "EXCLUDED_PROJECTS": "cf-deploy-notify",
+    // Message timestamp formatting.
+    "TIME_ZONE": "UTC",
+    "TIME_LOCALE": "en-GB"
+  },
+
+  "observability": { "enabled": true }
+
+  // Secrets (never in this file): set with `wrangler secret put <NAME>`
+  //   CF_API_TOKEN            — API token with Pages:Read + Workers Scripts:Read
+  //   BOT_TOKEN               — Telegram bot token
+  //   DEPLOY_WEBHOOK_SECRET   — optional, guards POST /api/deploy-webhook
+}
