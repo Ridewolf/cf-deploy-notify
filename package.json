@@ -21,10 +21,13 @@
     "ci"
   ],
   "scripts": {
+    "prepare": "bun run scripts/install-hooks.ts",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
+    "docs:switcher": "bun run scripts/docs-switcher.ts",
+    "docs:switcher:check": "bun run scripts/docs-switcher.ts --check",
     "typecheck": "tsc --noEmit",
     "test": "bun test"
   },
